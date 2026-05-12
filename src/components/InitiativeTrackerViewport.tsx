@@ -14,7 +14,8 @@ const CARD_GAP = 32;
 export default function InitiativeTrackerViewport({
   actors,
 }: InitiativeTrackerViewportProps) {
-  const [focusedIndex, setFocusedIndex] = useState(0);
+  const [focusedIndex, setFocusedIndex] =
+    useState(0);
 
   const sortedActors = useMemo(() => {
     return [...actors].sort(
@@ -101,21 +102,7 @@ export default function InitiativeTrackerViewport({
               zIndex: 100 - distance,
             }}
           >
-            <InitiativeCard
-              initiative={actor.initiative}
-              hp={actor.hp}
-              maxHp={actor.maxHp}
-              name={actor.name}
-              armorClass={actor.armorClass}
-              speed={actor.speed}
-              passivePerception={
-                actor.passivePerception
-              }
-              spellSaveDc={
-                actor.spellSaveDc
-              }
-              imageUrl={actor.imageUrl}
-            />
+            <InitiativeCard actor={actor} />
           </div>
         );
       })}
@@ -123,8 +110,8 @@ export default function InitiativeTrackerViewport({
       {/* Left Button */}
       <button
         onClick={moveLeft}
-        hidden={focusedIndex === 0}
-        className="absolute left-[calc(55%-220px)] top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#b58e57] bg-[#c5a574] text-3xl font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
+        disabled={focusedIndex === 0}
+        className="absolute left-[calc(55%-220px)] top-1/2 z-100 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#b58e57] bg-[#c5a574] text-3xl font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
       >
         ‹
       </button>
@@ -132,10 +119,10 @@ export default function InitiativeTrackerViewport({
       {/* Right Button */}
       <button
         onClick={moveRight}
-        hidden={
+        disabled={
           focusedIndex === sortedActors.length - 1
         }
-        className="absolute left-[calc(46%+165px)] top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#b58e57] bg-[#c5a574] text-3xl font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
+        className="absolute left-[calc(46%+165px)] top-1/2 z-100 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#b58e57] bg-[#c5a574] text-3xl font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
       >
         ›
       </button>
